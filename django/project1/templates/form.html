@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page content -->
+<div class="w3-content" style="max-width:1100px">
+
+  <!-- About Section -->
+  <div class="w3-row w3-padding-64" id="about">
+   <h1>User Form page</h1>
+   <form method="post">
+    {% csrf_token %}
+      <p><input class="w3-input w3-padding-16" type="text" placeholder="Name" required="" name="num1" value="{{n1}}"></p>
+      <p><input class="w3-input w3-padding-16" type="text" placeholder="How many people" required="" name="num2"  value="{{n2}}"></p>
+      
+      <p><button type='submit' class="w3-button w3-light-grey w3-section" type="submit">SEND MESSAGE</button></p>
+    </form>
+    <h1>{{output}}</h1>
+</div>
+
+{% endblock %}

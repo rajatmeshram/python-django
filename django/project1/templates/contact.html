@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page content -->
+<div class="w3-content" style="max-width:1100px">
+
+  <!-- About Section -->
+  <div class="w3-row w3-padding-64" id="about">
+   <h1>Calculator</h1>
+   <form method="post" action="{% url 'contact' %}">
+    {% csrf_token %}
+      <p> Name: <input class="w3-input w3-padding-16 " type="text" placeholder="" required="" name="name"></p>
+      <p> Email: <input class="w3-input w3-padding-16" type="text" placeholder="" required="" name="email"  ></p>
+      <p> Phone: <input class="w3-input w3-padding-16" type="text" placeholder="" required="" name="phone"  ></p>
+      <p> Comment: <textarea class="w3-input w3-padding-16"  name="comment"  ></textarea></p>
+      
+      <p><button type='submit' class="w3-button w3-light-grey w3-section" type="submit">submit</button></p>
+    </form>
+    
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Page content -->
+<div class="w3-content" style="max-width:1100px">
+
+  <!-- About Section -->
+  <div class="w3-row w3-padding-64" id="about">
+   <h1>Calculator</h1>
+   <form method="post">
+    {% csrf_token %}
+      <p> Num1: <input class="w3-input w3-padding-16 " type="text" placeholder="" required="" name="num1"></p>
+      <p> Num2: <input class="w3-input w3-padding-16" type="text" placeholder="" required="" name="num2"  ></p>
+      <p>
+        <select name="oper">
+            <option value="+">+</option>
+            <option value="*">*</option>
+            <option value="-">-</option>
+            <option value="+">/</option>
+        </select>
+      </p>
+      
+      <p><button type='submit' class="w3-button w3-light-grey w3-section" type="submit">Calculate</button></p>
+    </form>
+    <h1><p> Output: <input class="w3-input w3-padding-16" type="text" placeholder="" required="" name="output" value="{{output}}" ></p></h1>
+</div>
+
+{% endblock %}
